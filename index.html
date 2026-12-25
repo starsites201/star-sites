@@ -1,190 +1,118 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Oceano das Cores da Tartaruguinha 🐢</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
-    <style>
-        body { margin: 0; background: #001a33; overflow: hidden; font-family: 'Fredoka One', cursive; color: white; }
-        #container { position: relative; width: 100vw; height: 100vh; }
-        video { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-        
-        /* HUD Oceânico */
-        #hud { 
-            position: absolute; top: 20px; left: 50%; transform: translateX(-50%); 
-            z-index: 10; background: rgba(0, 100, 200, 0.4); backdrop-filter: blur(10px);
-            padding: 15px 30px; border-radius: 40px; border: 5px solid rgba(255,255,255,0.6);
-            text-align: center; width: 85%; max-width: 380px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-            display: flex; align-items: center; justify-content: center; gap: 15px;
-        }
-        
-        /* Círculo da Cor com Brilho */
-        #targetColorBox { 
-            width: 70px; height: 70px; 
-            border-radius: 50%; border: 6px solid #fff;
-            box-shadow: 0 0 25px rgba(255,255,255,0.7);
-            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            flex-shrink: 0;
-        }
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Manifesta: manifeste a vida que você deseja</title>
+<meta name="description" content="Afirmações, meditações guiadas, subliminal e vision board para manifestar o que você deseja. Baixe o app Manifesta grátis.">
+<meta name="theme-color" content="#f4f9ff">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Manifesta">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9ff;--ink:#0b1f4d;--mut:#51648c;--blue:#2f7dff;--sky:#5ab8ff;--line:#dbe8fb;--g:linear-gradient(135deg,#2f7dff,#5ab8ff)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{max-width:1060px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(244,249,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:700;display:flex;align-items:center;gap:9px}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfe3ff 35%,#2f7dff);box-shadow:0 0 14px rgba(90,184,255,.7)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--g);color:#fff;font-weight:600;border-radius:14px;padding:14px 22px;box-shadow:0 8px 22px rgba(47,125,255,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:#fff;color:var(--blue);box-shadow:none;border:1.5px solid var(--line)}
+.sm{padding:9px 16px;font-size:14px;border-radius:11px}
+.hero{padding:54px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,7vw,72px);line-height:1.02;margin:0 0 16px;letter-spacing:-.01em}
+h1 em{color:var(--blue)}
+.lead{font-size:18px;color:var(--mut);max-width:480px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.phone{width:270px;margin:0 auto;border-radius:42px;padding:11px;background:#0b1f4d;box-shadow:0 30px 60px rgba(47,125,255,.35)}
+.scr{border-radius:32px;aspect-ratio:9/18.5;padding:26px 18px;display:flex;flex-direction:column;justify-content:center;text-align:center;color:#fff;background:radial-gradient(70% 45% at 20% 10%,rgba(255,255,255,.35),transparent 70%),radial-gradient(70% 50% at 90% 40%,rgba(60,140,255,.7),transparent 70%),#0a2a6e}
+.orb{width:74px;height:74px;margin:0 auto 22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d6ecff 30%,#5ab8ff 68%,#2f6bff);box-shadow:0 0 50px rgba(120,200,255,.7)}
+.scr q{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:25px;line-height:1.2;quotes:none;display:block;margin-bottom:22px}
+.scr span{background:#fff;color:var(--blue);font-weight:600;font-size:13px;padding:9px 16px;border-radius:12px;align-self:center}
+section{padding:54px 0}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0 0 10px}
+.sub{color:var(--mut);max-width:520px;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 6px 22px rgba(47,125,255,.07)}
+.c b{display:block;font-size:17px;margin:12px 0 4px}.c p{margin:0;color:var(--mut);font-size:15px}
+.ic{width:44px;height:44px;border-radius:13px;background:var(--g);display:grid;place-items:center}
+.ic svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps .c::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700}
+.dl{background:var(--g);border-radius:30px;padding:46px 28px;text-align:center;color:#fff}
+.dl h2{color:#fff}.dl p{opacity:.9;max-width:460px;margin:0 auto 24px}
+.dl .btn{background:#fff;color:var(--blue);box-shadow:0 8px 22px rgba(5,30,100,.25)}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}details p{color:var(--mut);margin:10px 0 0}
+main{padding-bottom:50px}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}button.btn.sm{font-size:14px}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(11,31,77,.55);display:none;align-items:flex-end;justify-content:center;padding:16px}#sheet.on{display:flex}
+#sheet .box{background:#fff;border-radius:26px;padding:26px 22px;max-width:420px;width:100%;box-shadow:0 20px 60px rgba(5,30,100,.4)}
+#sheet h3{font-family:"Cormorant Garamond",serif;font-size:28px;margin:0 0 10px}#sheet ol{color:var(--mut);padding-left:20px;margin:0 0 18px}#sheet li{margin:6px 0}#sheet .btn{width:100%}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px;text-align:center}.lead{margin-inline:auto}.cta{justify-content:center}.grid,.steps{grid-template-columns:1fr}.phone{width:230px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#"><i></i>Manifesta</a><button class="btn sm" data-install>Instalar</button></div></header>
+<main>
+<div class="w hero">
+ <div>
+  <h1>Manifeste a vida que você <em>deseja</em></h1>
+  <p class="lead">Afirmações, meditações guiadas, subliminal e vision board para você assumir, todo dia, o sentimento do desejo realizado.</p>
+  <div class="cta"><button class="btn" data-install>Instalar o app</button></div>
+  <p class="note">Grátis. Instala direto pelo navegador, sem loja de apps.</p>
+ </div>
+ <div class="phone"><div class="scr"><div class="orb"></div><q>Eu já tenho a vida que eu desejo.</q><span>Sentir agora</span></div></div>
+</div>
 
-        /* Textos e Tartaruga Gira-Gira */
-        .text-group { display: flex; flex-direction: column; align-items: center; }
-        .text-color { color: #fff; font-size: 32px; text-transform: uppercase; text-shadow: 0 3px 10px rgba(0,0,0,0.5); margin: 0; }
-        
-        #guideTurtle {
-            font-size: 45px;
-            animation: swim 4s infinite linear;
-            display: inline-block;
-        }
-        @keyframes swim { 
-            0%, 100% { transform: rotateY(0deg) translateY(0); }
-            50% { transform: rotateY(180deg) translateY(-10px); }
-        }
+<section><div class="w">
+ <h2>Tudo para manifestar, em um só lugar</h2>
+ <p class="sub">Métodos da Lei da Suposição, explicados passo a passo e feitos para o seu desejo.</p>
+ <div class="grid">
+  <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div><b>Afirmações personalizadas</b><p>Escreva o desejo do seu jeito e a IA cria frases no presente, na gramática certa.</p></div>
+  <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4"/></svg></div><b>Meditação guiada</b><p>Uma meditação só sua, narrada, com som de fundo de chuva, ondas ou pad etéreo.</p></div>
+  <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></div><b>Subliminal</b><p>Suas afirmações baixinhas, em repetição, sob um som relaxante, com a tela escura.</p></div>
+  <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><b>Carta mágica</b><p>Uma carta do seu eu do futuro, contando como é viver o desejo já realizado.</p></div>
+  <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><b>Vision board</b><p>Um mural com fotos da vida que você quer viver, para ver todo dia.</p></div>
+  <div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg></div><b>SATS, visualização e mais</b><p>Sete métodos clássicos com instruções de quando usar e como praticar.</p></div>
+ </div>
+</div></section>
 
-        /* Mira Central de Bolhas */
-        #aim {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 110px; height: 110px; border: 4px dashed rgba(255,255,255,0.7);
-            border-radius: 50%; z-index: 5;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse { 0% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; } 50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; } }
+<section><div class="w">
+ <h2>Como funciona</h2><p class="sub">Em três passos você já está praticando.</p>
+ <div class="steps">
+  <div class="c"><b>Conte o seu desejo</b><p>Responda umas perguntas rápidas para o app conhecer você e o seu momento.</p></div>
+  <div class="c"><b>Receba o seu plano</b><p>A IA cria afirmações, mensagens e o método ideal para o seu perfil.</p></div>
+  <div class="c"><b>Sinta todo dia</b><p>Volte todo dia ao sentimento do desejo já realizado, com os métodos do app.</p></div>
+ </div>
+</div></section>
 
-        /* Overlay de Sucesso com Bolhas */
-        #win { 
-            position: absolute; inset: 0; z-index: 100; 
-            background: rgba(0, 242, 255, 0.9); backdrop-filter: blur(15px);
-            display: none; flex-direction: column; align-items: center; justify-content: center; 
-            animation: fadeIn 0.4s ease;
-        }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        #winText { color:#fff; font-size: 50px; text-align:center; margin: 20px 0 0 0; text-shadow: 0 4px 15px rgba(0,0,0,0.4); }
-    </style>
-</head>
-<body>
+<section id="baixar"><div class="w"><div class="dl">
+ <h2>Comece a manifestar hoje</h2>
+ <p>Instale o Manifesta no seu celular e transforme seus minutos livres em prática.</p>
+ <button class="btn" data-install>Instalar o app</button>
+</div></div></section>
 
-    <div id="container">
-        <video id="video" autoplay playsinline></video>
-        <canvas id="procCanvas" style="display:none;"></canvas>
-        
-        <div id="aim"></div>
-
-        <div id="hud">
-            <div id="guideTurtle">🐢</div>
-            <div class="text-group">
-                <div id="targetColorBox"></div>
-                <div class="text-color" id="colorName">---</div>
-            </div>
-        </div>
-
-        <div id="win">
-            <div style="font-size: 130px;">🐢💧🎈</div>
-            <h2 id="winText">ACHOU!</h2>
-        </div>
-    </div>
-
-    <script>
-        const video = document.getElementById('video');
-        const canvas = document.getElementById('procCanvas');
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
-        const targetBox = document.getElementById('targetColorBox');
-        const colorName = document.getElementById('colorName');
-        const win = document.getElementById('win');
-
-        const missions = [
-            { name: "Verde", rgb: [50, 200, 50] },
-            { name: "Vermelho", rgb: [220, 50, 50] },
-            { name: "Azul", rgb: [50, 80, 255] },
-            { name: "Amarelo", rgb: [255, 220, 0] },
-            { name: "Rosa", rgb: [255, 100, 200] }
-        ];
-
-        let currentMission = 0;
-        let isChecking = true;
-
-        // Função para o site falar
-        function falar(texto) {
-            const utterance = new SpeechSynthesisUtterance(texto);
-            utterance.lang = 'pt-BR';
-            utterance.rate = 1.0; // Velocidade boa pra criança
-            utterance.pitch = 1.2; // Voz levemente mais fofa
-            window.speechSynthesis.speak(utterance);
-        }
-
-        async function start() {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-                video.srcObject = stream;
-                
-                // Delay para carregar e interação inicial
-                setTimeout(() => {
-                    updateMission();
-                    checkColor();
-                }, 1000);
-            } catch (err) {
-                alert("Erro ao acessar a câmera. Tente aceitar as permissões!");
-            }
-        }
-
-        function updateMission() {
-            const m = missions[currentMission];
-            targetBox.style.backgroundColor = `rgb(${m.rgb[0]}, ${m.rgb[1]}, ${m.rgb[2]})`;
-            colorName.innerText = m.name;
-            colorName.style.color = `rgb(${m.rgb[0]}, ${m.rgb[1]}, ${m.rgb[2]})`;
-            falar("Tartaruguinha quer achar a cor " + m.name);
-        }
-
-        function checkColor() {
-            if (!isChecking) return;
-
-            // Pega um pequeno pedaço do centro da câmera
-            canvas.width = 10;
-            canvas.height = 10;
-            ctx.drawImage(video, video.videoWidth/2 - 5, video.videoHeight/2 - 5, 10, 10, 0, 0, 10, 10);
-            const data = ctx.getImageData(0, 0, 10, 10).data;
-
-            let r=0, g=0, b=0;
-            for(let i=0; i<data.length; i+=4) {
-                r += data[i]; g += data[i+1]; b += data[i+2];
-            }
-            r /= (data.length/4); g /= (data.length/4); b /= (data.length/4);
-
-            const target = missions[currentMission].rgb;
-            const diff = Math.abs(r - target[0]) + Math.abs(g - target[1]) + Math.abs(b - target[2]);
-
-            // Sensibilidade ajustada para ser bem fácil para ela
-            if (diff < 160) {
-                victory();
-            } else {
-                requestAnimationFrame(checkColor);
-            }
-        }
-
-        function victory() {
-            isChecking = false;
-            // O fundo da vitória vira a cor que ela achou
-            win.style.backgroundColor = targetBox.style.backgroundColor;
-            win.style.display = 'flex';
-            falar("Isso! Você ajudou a tartaruguinha!");
-            
-            setTimeout(() => {
-                win.style.display = 'none';
-                currentMission = (currentMission + 1) % missions.length;
-                updateMission();
-                isChecking = true;
-                checkColor();
-            }, 3800); // 3.8 segundos de comemoração
-        }
-
-        // Inicia ao clicar (navegadores exigem interação para falar)
-        document.body.addEventListener('click', () => {
-            if (!video.srcObject) {
-                falar("Vamos começar o jogo da tartaruguinha!");
-                start();
-            }
-        }, { once: true });
-    </script>
-</body>
-</html>
+<section><div class="w">
+ <h2>Perguntas frequentes</h2><p class="sub"></p>
+ <details><summary>Como instalo no Android?</summary><p>Toque em “Instalar o app” e confirme. Se não aparecer a janela, abra o menu do Chrome (três pontinhos) e toque em “Instalar app” ou “Adicionar à tela inicial”. O ícone do Manifesta aparece na tela do celular.</p></details>
+ <details><summary>Funciona no iPhone?</summary><p>Sim. Abra esta página no Safari, toque no botão Compartilhar e em “Adicionar à Tela de Início”.</p></details>
+ <details><summary>O app é grátis?</summary><p>Sim, você pode baixar e usar gratuitamente.</p></details>
+</div></section>
+</main>
+<div id="sheet" onclick="if(event.target===this)this.classList.remove('on')"><div class="box"><h3>Instalar o Manifesta</h3><ol id="steps"></ol><button class="btn" onclick="document.getElementById('sheet').classList.remove('on')">Entendi</button></div></div>
+<script>
+let dp=null;const $=s=>document.querySelector(s);
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)location.replace('app.html');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+addEventListener('appinstalled',()=>{dp=null;$('#steps').innerHTML='<li>Pronto! Abra o <b>Manifesta</b> pelo ícone na tela inicial do celular.</li>';$('#sheet').classList.add('on')});
+document.querySelectorAll('[data-install]').forEach(b=>b.onclick=async()=>{
+ if(dp){dp.prompt();await dp.userChoice;dp=null;return}
+ $('#steps').innerHTML=ios?'<li>Abra esta página no <b>Safari</b>.</li><li>Toque no botão <b>Compartilhar</b> (quadrado com seta para cima).</li><li>Escolha <b>Adicionar à Tela de Início</b> e confirme.</li>':'<li>Abra o menu do navegador (três pontinhos no canto).</li><li>Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li><li>Confirme e abra o Manifesta pelo ícone.</li>';
+ $('#sheet').classList.add('on')});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+</script>
+</body></html>
